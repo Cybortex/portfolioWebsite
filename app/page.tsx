@@ -1,23 +1,32 @@
-import About from "./components/About";
-import CommunitySection from "./components/Community";
-import ContactSection from "./components/Contact";
-import ContentSection from "./components/ContentSection";
-import FeaturesSection from "./components/Features";
-import Hero from "./components/Hero";
-import Projects from "./components/Projects";
-import Services from "./components/Services";
+import type { Metadata } from "next";
+import { HomeHero } from "@/components/home/HomeHero";
+import { OutcomesGrid } from "@/components/home/OutcomesGrid";
+import { FreeInclusionsBand } from "@/components/home/FreeInclusionsBand";
+import { PillarsOverviewGrid } from "@/components/home/PillarsOverviewGrid";
+import { IndividualServicesPreview } from "@/components/home/IndividualServicesPreview";
+import { PackageSnapshot } from "@/components/home/PackageSnapshot";
+import { ResultsPlaceholder } from "@/components/home/ResultsPlaceholder";
+import { CtaBanner } from "@/components/home/CtaBanner";
+import { SITE } from "@/data/site";
+import { BLUEPRINT } from "@/data/blueprint";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: `${SITE.brandName} — ${BLUEPRINT.name}`,
+  description: SITE.seo.homeMetaDescription,
+  keywords: [...SITE.seo.primaryKeywords],
+};
+
+export default function HomePage() {
   return (
-    <div className="bg-black flex justify-center items-center flex-col overflow-hidden sm:px-10 px-5">
-      <Hero />
-      <About />
-      <Services />
-      <Projects />
-      <ContentSection />
-      <CommunitySection />
-      <FeaturesSection />
-      <ContactSection />
-    </div>
+    <>
+      <HomeHero />
+      <OutcomesGrid />
+      <FreeInclusionsBand />
+      <PillarsOverviewGrid />
+      <IndividualServicesPreview />
+      <PackageSnapshot />
+      <ResultsPlaceholder />
+      <CtaBanner />
+    </>
   );
 }
