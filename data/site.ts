@@ -64,6 +64,7 @@ export const MAIN_NAV_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/" },
   { label: "The Blueprint", href: "/blueprint" },
   { label: "Services", href: "/services" },
+  { label: "Resources", href: "/resources" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

@@ -28,7 +28,7 @@ export function Navbar() {
         </Link>
 
         {/* Clean Desktop Navigation (matching original uppercase link + gold underline) */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
           {MAIN_NAV_LINKS.slice(0, 2).map((item) => {
             const active = pathname === item.href;
             return (
@@ -167,7 +167,10 @@ export function Navbar() {
           {MAIN_NAV_LINKS.slice(2).map((item) => {
             const active =
               pathname === item.href ||
-              (item.href === "/services" && pathname.startsWith("/services"));
+              (item.href === "/services" && pathname.startsWith("/services")) ||
+              (item.href === "/resources" &&
+                (pathname.startsWith("/resources") ||
+                  pathname.startsWith("/pay")));
             return (
               <Link
                 key={item.href}
@@ -190,7 +193,7 @@ export function Navbar() {
           onClick={() => setMobileOpen((open) => !open)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          className="md:hidden p-2 text-white hover:text-gold transition-colors"
+          className="lg:hidden p-2 text-white hover:text-gold transition-colors"
         >
           {mobileOpen ? (
             <X className="h-6 w-6" aria-hidden="true" />
@@ -202,7 +205,7 @@ export function Navbar() {
 
       {/* Mobile Navigation */}
       {mobileOpen && (
-        <div className="md:hidden bg-black border-t border-white/15 px-5 py-6 space-y-5">
+        <div className="lg:hidden bg-black border-t border-white/15 px-5 py-6 space-y-5">
           <nav aria-label="Mobile primary" className="flex flex-col gap-3">
             {MAIN_NAV_LINKS.map((item) => {
               const active = pathname === item.href;

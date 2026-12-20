@@ -29,7 +29,7 @@ export async function POST(request: Request) {
 
     if (!body || !Array.isArray(body.itemIds) || body.itemIds.length === 0) {
       return NextResponse.json(
-        { error: "Select at least one payable item or service." },
+        { error: "Select at least one available resource to purchase." },
         { status: 400 }
       );
     }
@@ -59,13 +59,13 @@ export async function POST(request: Request) {
       ? (body.paymentMethod as FlwPaymentMethod)
       : "bank_transfer";
 
-    // Always resolve exact NGN pricing server-side
+    // Always resolve exact NGN resource pricing server-side
     const resolved = resolvePayableItems(body.itemIds);
     if (resolved.items.length === 0 || resolved.totalAmount <= 0) {
       return NextResponse.json(
         {
           error:
-            "None of the selected items require online payment (Pillar 1 Business Assessment is free).",
+            "Only available digital resources can be purchased through online checkout. Blueprint and individual services are contract-based and invoiced after signing a client agreement.",
         },
         { status: 400 }
       );
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
     const summaryTitle =
       resolved.items.length === 1
         ? resolved.items[0].title
-        : `${SITE.brandName} (${resolved.items.length} services)`;
+        : `${SITE.brandName} (${resolved.items.length} resources)`;
 
     const origin =
       process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||

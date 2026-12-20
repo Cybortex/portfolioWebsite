@@ -447,19 +447,6 @@ export function ServicesCatalog({ services }: ServicesCatalogProps) {
                   <span>Send list on WhatsApp</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
-                {selectedTotal > 0 && (
-                  <Link
-                    href={`/pay?services=${encodeURIComponent(
-                      selectedServices
-                        .filter((s) => !s.isFreeInAssessment)
-                        .map((s) => s.slug)
-                        .join(",")
-                    )}`}
-                    className="inline-flex items-center justify-center px-4 py-2.5 rounded-md border border-gold text-gold text-xs sm:text-sm font-bold hover:bg-gold hover:text-black transition-colors"
-                  >
-                    Pay online
-                  </Link>
-                )}
                 <Link
                   href={`/contact?services=${encodeURIComponent(
                     selectedSlugs.join(",")

@@ -4,8 +4,8 @@ import { SITE } from "@/data/site";
 import { CheckoutExperience } from "@/components/payments/CheckoutExperience";
 
 export const metadata: Metadata = {
-  title: "Pay Online — Flutterwave v4",
-  description: `Pay for The Nigerian Business Growth Blueprint instalments or individual development services securely in NGN via Flutterwave v4 — ${SITE.brandName}.`,
+  title: "Resource Checkout — Flutterwave v4",
+  description: `Buy digital guides, templates, and toolkits securely in NGN via Flutterwave v4 — ${SITE.brandName}.`,
   robots: {
     index: false,
     follow: true,
@@ -21,12 +21,13 @@ export default function PayPage() {
             Secure NGN Checkout · {SITE.brandName}
           </p>
           <h1 className="mt-3 text-3xl sm:text-5xl font-bold tracking-tight">
-            Complete your payment
+            Resource checkout
           </h1>
           <p className="mt-4 text-base sm:text-lg text-neutral-300 max-w-2xl leading-relaxed">
-            Pay for a Blueprint instalment or any individual development service
-            in Nigerian Naira via instant bank transfer, OPay, or USSD — powered
-            by the Flutterwave v4 API.
+            Purchase digital resources, templates, and toolkits in Nigerian
+            Naira via instant bank transfer, OPay, or USSD — powered by the
+            Flutterwave v4 API. Blueprint and individual services are
+            contract-based and invoiced separately.
           </p>
         </div>
       </section>

@@ -666,7 +666,7 @@ export const BLUEPRINT_FAQS: FaqItem[] = [
   {
     question: "How is the ₦800,000 programme fee paid?",
     answer:
-      "It is split into two instalments paid directly to Folugboji: ₦560,000 (70%) on Day 1 to launch your baseline, website, and digital setup, and ₦240,000 (30%) at Month 3.",
+      "After signing your written client agreement, it is invoiced in two instalments paid directly to Folugboji: ₦560,000 (70%) on Day 1 to launch your baseline, website, and digital setup, and ₦240,000 (30%) at Month 3.",
   },
   {
     question:

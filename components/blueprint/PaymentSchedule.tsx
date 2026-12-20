@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ArrowRight, Calendar, Wallet } from "lucide-react";
+import { Calendar, Wallet } from "lucide-react";
 import { BLUEPRINT } from "@/data/blueprint";
 import { SITE } from "@/data/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -16,7 +15,7 @@ export function PaymentSchedule() {
         />
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-black/15 pt-8">
-          {BLUEPRINT.paymentSchedule.map((item, idx) => (
+          {BLUEPRINT.paymentSchedule.map((item) => (
             <div
               key={item.instalment}
               className="border-l-4 border-gold pl-6"
@@ -32,16 +31,9 @@ export function PaymentSchedule() {
               </p>
               <p className="mt-2 text-sm text-neutral-700 leading-relaxed">
                 {item.timing === "Day 1"
-                  ? "Paid on Day 1 to kick off your assessment, baseline, and website launch."
-                  : "Paid at Month 3 as acquisition, retention, and optimisation continue scaling."}
+                  ? "Invoiced on Day 1 after signing the client agreement to kick off your assessment, baseline, and website launch."
+                  : "Invoiced at Month 3 under the client agreement as acquisition, retention, and optimisation continue scaling."}
               </p>
-              <Link
-                href={`/pay?item=blueprint-instalment-${idx + 1}`}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-black underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-dark transition-colors"
-              >
-                <span>Pay {item.instalment} online</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
             </div>
           ))}
         </div>

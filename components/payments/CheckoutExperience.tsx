@@ -8,6 +8,7 @@ import {
   Building2,
   Check,
   Copy,
+  FileSignature,
   Hash,
   Lock,
   MessageCircle,
@@ -15,12 +16,11 @@ import {
   ShieldCheck,
   Smartphone,
 } from "lucide-react";
-import { BLUEPRINT, formatNaira } from "@/data/blueprint";
+import { formatNaira } from "@/data/blueprint";
 import { SITE } from "@/data/site";
 import {
-  BLUEPRINT_PAYMENT_OPTIONS,
   NIGERIAN_USSD_BANKS,
-  getPayableServices,
+  getPayableResources,
   resolvePayableItems,
   type PayableLineItem,
 } from "@/lib/paymentCatalog";
@@ -52,19 +52,19 @@ interface InitiatedPaymentState {
 
 export function CheckoutExperience() {
   const searchParams = useSearchParams();
-  const payableServices = useMemo(() => getPayableServices(), []);
+  const payableResources = useMemo(() => getPayableResources(), []);
 
   const initialItemIds = useMemo(() => {
+    const resourceParam = searchParams.get("resource");
+    const resourcesParam = searchParams.get("resources");
     const itemParam = searchParams.get("item");
-    const serviceParam = searchParams.get("service");
-    const servicesParam = searchParams.get("services");
 
     const ids: string[] = [];
+    if (resourceParam) ids.push(`resource:${resourceParam}`);
     if (itemParam) ids.push(itemParam);
-    if (serviceParam) ids.push(`service:${serviceParam}`);
-    if (servicesParam) {
-      for (const s of servicesParam.split(",")) {
-        if (s.trim()) ids.push(`service:${s.trim()}`);
+    if (resourcesParam) {
+      for (const s of resourcesParam.split(",")) {
+        if (s.trim()) ids.push(`resource:${s.trim()}`);
       }
     }
 
@@ -72,8 +72,8 @@ export function CheckoutExperience() {
     if (resolved.items.length > 0) {
       return resolved.items.map((i) => i.id);
     }
-    return [BLUEPRINT_PAYMENT_OPTIONS[0].id];
-  }, [searchParams]);
+    return payableResources.length > 0 ? [payableResources[0].id] : [];
+  }, [searchParams, payableResources]);
 
   const [selectedItemIds, setSelectedItemIds] =
     useState<string[]>(initialItemIds);
@@ -81,7 +81,6 @@ export function CheckoutExperience() {
     useState<PaymentMethod>("bank_transfer");
   const [bankCode, setBankCode] = useState<string>(NIGERIAN_USSD_BANKS[0].code);
   const [fullName, setFullName] = useState("");
-  const [businessName, setBusinessName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
 
@@ -98,8 +97,12 @@ export function CheckoutExperience() {
     [selectedItemIds]
   );
 
-  function selectSingleItem(itemId: string) {
-    setSelectedItemIds([itemId]);
+  function toggleResource(resourceId: string) {
+    setSelectedItemIds((prev) =>
+      prev.includes(resourceId)
+        ? prev.filter((id) => id !== resourceId)
+        : [...prev, resourceId]
+    );
     setPaymentState(null);
     setError(null);
   }
@@ -120,7 +123,6 @@ export function CheckoutExperience() {
           bankCode: paymentMethod === "ussd" ? bankCode : undefined,
           customer: {
             fullName,
-            businessName,
             email,
             phone,
           },
@@ -157,7 +159,7 @@ export function CheckoutExperience() {
         setVerifyMessage(data.error || "Could not verify status yet.");
       } else if (data.verified) {
         setVerifyMessage(
-          `Payment confirmed (${formatNaira(Number(data.amount) || paymentState.amount)}). Tap WhatsApp below to start onboarding.`
+          `Payment confirmed (${formatNaira(Number(data.amount) || paymentState.amount)}). Tap WhatsApp below if you need delivery assistance.`
         );
       } else {
         setVerifyMessage(
@@ -185,19 +187,77 @@ export function CheckoutExperience() {
     const lines = [
       `Hello ${SITE.brandName},`,
       paymentState
-        ? `I just initiated a payment (Ref: ${paymentState.reference}) for:`
-        : "I'd like to complete payment for:",
+        ? `I just initiated a resource payment (Ref: ${paymentState.reference}) for:`
+        : "I'd like to ask about purchasing resources on folugboji.com:",
       ...resolvedOrder.items.map((i) => `- ${i.title} (${i.amountFormatted})`),
-      `Total: ${resolvedOrder.totalFormatted}`,
+      resolvedOrder.totalAmount > 0
+        ? `Total: ${resolvedOrder.totalFormatted}`
+        : null,
       fullName ? `Name: ${fullName}` : null,
-      businessName ? `Business: ${businessName}` : null,
       email ? `Email: ${email}` : null,
     ].filter(Boolean);
 
     return `${SITE.contact.whatsappHref}?text=${encodeURIComponent(
       lines.join("\n")
     )}`;
-  }, [paymentState, resolvedOrder, fullName, businessName, email]);
+  }, [paymentState, resolvedOrder, fullName, email]);
+
+  if (payableResources.length === 0) {
+    return (
+      <div className="max-w-3xl mx-auto bg-beige text-black rounded-md overflow-hidden border border-black/15">
+        <AsoOkeStripe />
+        <div className="p-8 sm:p-10 space-y-6">
+          <div className="space-y-2">
+            <p className="text-xs font-bold uppercase tracking-widest text-gold-dark">
+              Flutterwave v4 Resource Checkout
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-black">
+              New digital resources are being prepared
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
+              Online checkout via Flutterwave v4 is ready and reserved
+              exclusively for digital guides, templates, and toolkits sold on{" "}
+              <strong>{SITE.seo.domain}</strong>. No items are live for purchase
+              yet — browse upcoming releases on the Resources page or request
+              early access on WhatsApp.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-md border border-black/15 p-5 flex items-start gap-3">
+            <FileSignature
+              className="h-5 w-5 text-gold-dark shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+            <p className="text-sm text-neutral-800 leading-relaxed">
+              <strong>Contract-based services:</strong> The Nigerian Business
+              Growth Blueprint and individual development services are not paid
+              through open checkout. Start with a free assessment — invoices are
+              issued only after a written client agreement is signed.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/resources"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-black text-white text-sm font-bold hover:bg-neutral-800 transition-colors"
+            >
+              <span>Browse Upcoming Resources</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <a
+              href={SITE.contact.bookAssessmentWhatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-gold text-black text-sm font-bold hover:bg-gold-dark transition-colors"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>{SITE.copy.primaryCta}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -218,7 +278,6 @@ export function CheckoutExperience() {
                 </h2>
               </div>
 
-              {/* Dynamic Bank Transfer Details */}
               {paymentState.bankTransfer && (
                 <div className="bg-white rounded-md border border-black/15 p-5 space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-black/10">
@@ -288,7 +347,6 @@ export function CheckoutExperience() {
                 </div>
               )}
 
-              {/* Redirect or USSD Instruction */}
               {paymentState.nextAction && (
                 <div className="bg-white rounded-md border border-black/15 p-5 space-y-4">
                   {paymentState.nextAction.note && (
@@ -353,28 +411,25 @@ export function CheckoutExperience() {
                 }}
                 className="text-xs font-bold uppercase tracking-wider text-neutral-700 underline underline-offset-4 hover:text-black cursor-pointer"
               >
-                Change payment method or item
+                Change payment method or resource
               </button>
             </div>
           </div>
         ) : (
           <form onSubmit={handleInitiate} className="space-y-7">
-            {/* Step 1: Select What You're Paying For */}
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-neutral-700 mb-2.5">
-                1. What are you paying for?
+                1. Select digital resources
               </p>
 
               <div className="space-y-2.5">
-                {BLUEPRINT_PAYMENT_OPTIONS.map((option) => {
-                  const active =
-                    selectedItemIds.length === 1 &&
-                    selectedItemIds[0] === option.id;
+                {payableResources.map((option) => {
+                  const active = selectedItemIds.includes(option.id);
                   return (
                     <button
                       key={option.id}
                       type="button"
-                      onClick={() => selectSingleItem(option.id)}
+                      onClick={() => toggleResource(option.id)}
                       className={`w-full text-left p-4 rounded-md border-2 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 cursor-pointer ${
                         active
                           ? "bg-black text-white border-black"
@@ -408,39 +463,8 @@ export function CheckoutExperience() {
                   );
                 })}
               </div>
-
-              {/* Or pick a single paid individual service */}
-              <div className="mt-4">
-                <label
-                  htmlFor="pay-individual-service"
-                  className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1.5"
-                >
-                  Or pay for an individual standalone service
-                </label>
-                <select
-                  id="pay-individual-service"
-                  value={
-                    selectedItemIds.length === 1 &&
-                    selectedItemIds[0].startsWith("service:")
-                      ? selectedItemIds[0]
-                      : ""
-                  }
-                  onChange={(e) => {
-                    if (e.target.value) selectSingleItem(e.target.value);
-                  }}
-                  className="w-full rounded-md bg-white border border-black/25 px-4 py-2.5 text-sm text-black focus:border-gold-dark focus:outline-none"
-                >
-                  <option value="">Select an individual service...</option>
-                  {payableServices.map((service) => (
-                    <option key={service.id} value={service.id}>
-                      {service.title} — {service.amountFormatted}
-                    </option>
-                  ))}
-                </select>
-              </div>
             </div>
 
-            {/* Step 2: Payment Method (Flutterwave v4 Nigerian Channels) */}
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-neutral-700 mb-2.5">
                 2. Choose payment method (NGN via Flutterwave v4)
@@ -554,47 +578,27 @@ export function CheckoutExperience() {
               )}
             </div>
 
-            {/* Step 3: Payer Details */}
             <div className="space-y-4">
               <p className="text-xs font-bold uppercase tracking-wider text-neutral-700">
-                3. Your details for receipt &amp; onboarding
+                3. Your details for receipt &amp; delivery
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label
-                    htmlFor="pay-name"
-                    className="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5"
-                  >
-                    Full name *
-                  </label>
-                  <input
-                    id="pay-name"
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="First and last name"
-                    className="w-full rounded-md bg-white border border-black/25 px-4 py-3 text-sm text-black placeholder:text-neutral-400 focus:border-gold-dark focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="pay-business"
-                    className="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5"
-                  >
-                    Business name (optional)
-                  </label>
-                  <input
-                    id="pay-business"
-                    type="text"
-                    value={businessName}
-                    onChange={(e) => setBusinessName(e.target.value)}
-                    placeholder="Your business or brand"
-                    className="w-full rounded-md bg-white border border-black/25 px-4 py-3 text-sm text-black placeholder:text-neutral-400 focus:border-gold-dark focus:outline-none"
-                  />
-                </div>
+              <div>
+                <label
+                  htmlFor="pay-name"
+                  className="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-1.5"
+                >
+                  Full name *
+                </label>
+                <input
+                  id="pay-name"
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="First and last name"
+                  className="w-full rounded-md bg-white border border-black/25 px-4 py-3 text-sm text-black placeholder:text-neutral-400 focus:border-gold-dark focus:outline-none"
+                />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -667,7 +671,7 @@ export function CheckoutExperience() {
         )}
       </div>
 
-      {/* Right Column: Authoritative Order Summary */}
+      {/* Right Column: Order Summary */}
       <aside className="lg:col-span-5 bg-beige text-black rounded-md overflow-hidden border border-black/15">
         <AsoOkeStripe />
         <div className="p-6 sm:p-8 space-y-5">
@@ -712,28 +716,11 @@ export function CheckoutExperience() {
                 server-verified NGN pricing and HMAC webhook verification.
               </span>
             </p>
-            <p>{BLUEPRINT.package.adBudgetNote}</p>
-          </div>
-
-          <div className="pt-2 border-t border-black/15 text-xs text-neutral-700 space-y-2">
-            <p>Want your free business assessment first before paying?</p>
-            <a
-              href={SITE.contact.bookAssessmentWhatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-bold text-black underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-dark"
-            >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Book free assessment on WhatsApp</span>
-            </a>
-            <div>
-              <Link
-                href="/blueprint"
-                className="text-neutral-600 underline underline-offset-4 hover:text-black"
-              >
-                Review full Blueprint terms &amp; guarantee
-              </Link>
-            </div>
+            <p>
+              <strong>Note:</strong> The Blueprint and individual development
+              services are contract-based and invoiced only after signing a
+              written client agreement.
+            </p>
           </div>
         </div>
       </aside>

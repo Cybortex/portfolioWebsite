@@ -1,46 +1,23 @@
-import {
-  BLUEPRINT,
-  formatNaira,
-  getAllServices,
-  getServiceBySlug,
-} from "@/data/blueprint";
+import { formatNaira } from "@/data/blueprint";
+import { getAvailableResources } from "@/data/resources";
 
 export interface PayableLineItem {
   id: string;
+  slug: string;
   title: string;
   subtitle: string;
   amount: number;
   amountFormatted: string;
-  category: "blueprint" | "service";
+  category: string;
 }
 
-export const BLUEPRINT_PAYMENT_OPTIONS: PayableLineItem[] = [
-  {
-    id: "blueprint-instalment-1",
-    title: `${BLUEPRINT.name} — Instalment 1 (70%)`,
-    subtitle: "Day 1 kickoff payment (assessment, baseline & Week 1 website)",
-    amount: BLUEPRINT.paymentSchedule[0].amount,
-    amountFormatted: BLUEPRINT.paymentSchedule[0].amountFormatted,
-    category: "blueprint",
-  },
-  {
-    id: "blueprint-instalment-2",
-    title: `${BLUEPRINT.name} — Instalment 2 (30%)`,
-    subtitle: "Month 3 milestone payment",
-    amount: BLUEPRINT.paymentSchedule[1].amount,
-    amountFormatted: BLUEPRINT.paymentSchedule[1].amountFormatted,
-    category: "blueprint",
-  },
-  {
-    id: "blueprint-full",
-    title: `${BLUEPRINT.name} — Full Programme Fee`,
-    subtitle: "Complete 6-month programme fee paid upfront (excludes direct ad spend)",
-    amount: BLUEPRINT.package.programmeFee,
-    amountFormatted: BLUEPRINT.package.programmeFeeFormatted,
-    category: "blueprint",
-  },
-];
-
+/**
+ * Online checkout via Flutterwave v4 is strictly for digital resources and
+ * products listed as `status: "available"` in `data/resources.ts`.
+ *
+ * The Nigerian Business Growth Blueprint and individual development services
+ * are contract-based and invoiced after a signed client agreement.
+ */
 export const NIGERIAN_USSD_BANKS = [
   { code: "058", name: "GTBank" },
   { code: "044", name: "Access Bank" },
@@ -52,21 +29,20 @@ export const NIGERIAN_USSD_BANKS = [
   { code: "035", name: "Wema Bank" },
 ] as const;
 
-export function getPayableServices(): PayableLineItem[] {
-  return getAllServices()
-    .filter((service) => !service.isFreeInAssessment)
-    .map((service) => ({
-      id: `service:${service.slug}`,
-      title: service.name,
-      subtitle: `Pillar ${service.pillarNumber} · ${service.includes}`,
-      amount: service.standaloneValue,
-      amountFormatted: service.standaloneValueFormatted,
-      category: "service",
-    }));
+export function getPayableResources(): PayableLineItem[] {
+  return getAvailableResources().map((resource) => ({
+    id: resource.id,
+    slug: resource.slug,
+    title: resource.title,
+    subtitle: `${resource.category} · ${resource.format}`,
+    amount: resource.price,
+    amountFormatted: formatNaira(resource.price),
+    category: resource.category,
+  }));
 }
 
 /**
- * Authoritative server-side resolver: turns requested item IDs or service slugs
+ * Authoritative server-side resolver: turns requested resource IDs or slugs
  * into verified NGN line items so amounts can never be tampered with from the browser.
  */
 export function resolvePayableItems(itemIds: string[]): {
@@ -74,31 +50,21 @@ export function resolvePayableItems(itemIds: string[]): {
   totalAmount: number;
   totalFormatted: string;
 } {
-  const uniqueIds = Array.from(new Set(itemIds.map((id) => id.trim()).filter(Boolean)));
+  const available = getPayableResources();
+  const uniqueIds = Array.from(
+    new Set(itemIds.map((id) => id.trim()).filter(Boolean))
+  );
   const items: PayableLineItem[] = [];
 
   for (const rawId of uniqueIds) {
-    const blueprintMatch = BLUEPRINT_PAYMENT_OPTIONS.find(
-      (opt) => opt.id === rawId
-    );
-    if (blueprintMatch) {
-      items.push(blueprintMatch);
-      continue;
-    }
-
-    const slug = rawId.startsWith("service:")
-      ? rawId.slice("service:".length)
+    const slug = rawId.startsWith("resource:")
+      ? rawId.slice("resource:".length)
       : rawId;
-    const service = getServiceBySlug(slug);
-    if (service && !service.isFreeInAssessment) {
-      items.push({
-        id: `service:${service.slug}`,
-        title: service.name,
-        subtitle: `Pillar ${service.pillarNumber} · ${service.includes}`,
-        amount: service.standaloneValue,
-        amountFormatted: service.standaloneValueFormatted,
-        category: "service",
-      });
+    const match = available.find(
+      (item) => item.id === rawId || item.slug === slug
+    );
+    if (match) {
+      items.push(match);
     }
   }
 
