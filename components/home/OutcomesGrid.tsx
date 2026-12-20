@@ -1,22 +1,32 @@
 import { BLUEPRINT } from "@/data/blueprint";
 
-export function OutcomesGrid() {
+interface OutcomesGridProps {
+  tone?: "beige" | "white";
+}
+
+export function OutcomesGrid({ tone = "beige" }: OutcomesGridProps) {
+  const bgClass = tone === "white" ? "bg-white" : "bg-beige";
+
   return (
     <section
       aria-labelledby="outcomes-heading"
-      className="bg-beige text-black py-16 sm:py-20"
+      className={`${bgClass} text-black py-16 sm:py-20`}
     >
       <div className="max-w-6xl mx-auto px-5">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 border-b border-black/15">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-dark">
-              Six-Month Measurable Outcomes
+              {tone === "white"
+                ? `Flagship Programme · ${BLUEPRINT.name}`
+                : "Six-Month Measurable Outcomes"}
             </p>
             <h2
               id="outcomes-heading"
               className="mt-2 text-3xl sm:text-4xl font-bold tracking-tight text-black"
             >
-              Clear targets from Day 1
+              {tone === "white"
+                ? BLUEPRINT.subheading
+                : "Clear targets from Day 1"}
             </h2>
           </div>
           <p className="text-sm sm:text-base text-neutral-700 max-w-md">
