@@ -80,7 +80,16 @@ export function ServiceDetailView({
               <span>Request this service</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="/blueprint" variant="outline-gold" size="lg">
+            {!service.isFreeInAssessment && (
+              <ButtonLink
+                href={`/pay?service=${service.slug}`}
+                variant="outline-gold"
+                size="lg"
+              >
+                <span>Pay online ({service.standaloneValueFormatted})</span>
+              </ButtonLink>
+            )}
+            <ButtonLink href="/blueprint" variant="outline-light" size="lg">
               {SITE.copy.secondaryCta}
             </ButtonLink>
           </div>
@@ -166,6 +175,16 @@ export function ServiceDetailView({
                 >
                   Request {service.name}
                 </ButtonLink>
+                {!service.isFreeInAssessment && (
+                  <ButtonLink
+                    href={`/pay?service=${service.slug}`}
+                    variant="primary"
+                    size="md"
+                    className="w-full"
+                  >
+                    Pay {service.standaloneValueFormatted} online
+                  </ButtonLink>
+                )}
                 <ButtonLink
                   href="/blueprint"
                   variant="outline-dark"
