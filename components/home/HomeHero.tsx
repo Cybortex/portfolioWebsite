@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Code2, LineChart, Layers, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import { SITE } from "@/data/site";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { AsoOkeStripe } from "@/components/ui/AdirePattern";
@@ -15,7 +15,7 @@ export function HomeHero() {
             <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-gold shadow-xl">
               <Image
                 src="/profile.jpg"
-                alt="Folugboji — Founder, Cybortex Technologies and web developer"
+                alt="Folorunsho Obafemi Olugboji — Folugboji"
                 fill
                 priority
                 sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 320px"
@@ -24,39 +24,22 @@ export function HomeHero() {
             </div>
           </div>
 
-          {/* Personal portfolio hero copy */}
+          {/* Minimal personal hero */}
           <div className="max-w-2xl text-center lg:text-left">
-            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-gold mb-4">
-              {SITE.role} · {SITE.tagline}
+            <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-gold mb-4">
+              {SITE.brandName}
             </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
-              I&apos;m <span className="text-gold">{SITE.brandName}.</span>{" "}
-              I build technology that helps Nigerian businesses grow.
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight">
+              Folorunsho Obafemi{" "}
+              <span className="text-gold">Olugboji</span>
             </h1>
 
-            <p className="mt-6 text-lg sm:text-xl text-neutral-300 leading-relaxed">
-              Developer and founder with over 3 years of experience building
-              software — helping businesses get found, get enquiries and make
-              more money.
+            <p className="mt-5 text-lg sm:text-xl font-medium text-neutral-300 tracking-wide">
+              {SITE.tagline}
             </p>
 
-            <ul className="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-neutral-400">
-              <li className="inline-flex items-center gap-1.5">
-                <Code2 className="h-4 w-4 text-gold" aria-hidden="true" />
-                <span>Software &amp; Websites</span>
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <Layers className="h-4 w-4 text-gold" aria-hidden="true" />
-                <span>Growth Systems</span>
-              </li>
-              <li className="inline-flex items-center gap-1.5">
-                <LineChart className="h-4 w-4 text-gold" aria-hidden="true" />
-                <span>Business Strategy</span>
-              </li>
-            </ul>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4 justify-center lg:justify-start">
+            <div className="mt-9 flex flex-wrap items-center gap-4 justify-center lg:justify-start">
               <ButtonLink
                 href={SITE.contact.bookAssessmentWhatsappHref}
                 variant="primary"

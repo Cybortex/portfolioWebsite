@@ -1,28 +1,27 @@
 import Link from "next/link";
-import { ArrowRight, Code2, LineChart, Repeat } from "lucide-react";
+import { ArrowRight, Briefcase, BookOpen, Code2 } from "lucide-react";
 import { SITE } from "@/data/site";
 
-const DISCIPLINES = [
+const PILLARS_OF_LIFE = [
   {
     number: "01",
     icon: Code2,
-    title: "Software & Web Engineering",
+    title: "Technology",
     description:
-      "Fast, mobile-first business websites, landing pages, booking tools, and system integrations designed to load quickly and turn visitors into enquiries.",
+      "Software, websites and digital systems built to solve real problems.",
   },
   {
     number: "02",
-    icon: Repeat,
-    title: "Customer & Growth Systems",
+    icon: Briefcase,
+    title: "Business",
     description:
-      "Lead capture flows, WhatsApp enquiry routing, customer databases, and automated follow-up sequences so businesses stop losing ready buyers.",
+      "Building and growing sustainable businesses through strategy and execution.",
   },
   {
     number: "03",
-    icon: LineChart,
-    title: "Strategy, Content & Visibility",
-    description:
-      "Digital audits, brand direction, review systems, short-form video structure, and weekly tracking dashboards grounded in business numbers.",
+    icon: BookOpen,
+    title: "Faith",
+    description: "Grounded in purpose, integrity and service.",
   },
 ];
 
@@ -76,9 +75,9 @@ export function PersonalIntro() {
             </div>
           </div>
 
-          {/* Right: 3 Disciplines */}
+          {/* Right: Technology, Business, Faith */}
           <div className="lg:col-span-7 divide-y divide-black/15 border-t-2 border-b-2 border-black">
-            {DISCIPLINES.map((item) => {
+            {PILLARS_OF_LIFE.map((item) => {
               const Icon = item.icon;
               return (
                 <div
