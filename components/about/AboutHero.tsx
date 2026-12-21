@@ -15,7 +15,7 @@ export function AboutHero() {
           <div className="shrink-0 relative w-64 h-64 md:w-80 md:h-80 rounded-lg overflow-hidden shadow-lg border-b-4 border-gold">
             <Image
               src="/profile.jpg"
-              alt="Folugboji — Founder of Cybortex Technologies"
+              alt={`${SITE.brandName}, ${SITE.fullName}`}
               fill
               priority
               sizes="(max-width: 768px) 256px, 320px"
@@ -25,7 +25,7 @@ export function AboutHero() {
 
           <div className="flex-1">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-dark mb-2">
-              {SITE.role}
+              {SITE.fullName} · {SITE.role}
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold text-black leading-snug mb-4">
               {SITE.copy.aboutOpeningLine}

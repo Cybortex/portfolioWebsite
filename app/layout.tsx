@@ -61,7 +61,8 @@ export default function RootLayout({
     telephone: `+${SITE.contact.whatsappE164}`,
     founder: {
       "@type": "Person",
-      name: SITE.brandName,
+      name: SITE.fullName,
+      alternateName: SITE.brandName,
       jobTitle: SITE.role,
     },
     areaServed: "NG",

@@ -1,5 +1,6 @@
 export const SITE = {
   brandName: "Folugboji",
+  fullName: "Folorunsho Obafemi Olugboji",
   role: "Founder, Cybortex Technologies",
   companyName: "Cybortex Technologies",
   experience:

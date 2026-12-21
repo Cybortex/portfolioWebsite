@@ -1,6 +1,30 @@
+import { Briefcase, BookOpen, Code2 } from "lucide-react";
 import { BLUEPRINT } from "@/data/blueprint";
 import { SITE } from "@/data/site";
 import { AdirePattern, AsoOkeStripe } from "@/components/ui/AdirePattern";
+
+const LIFE = [
+  {
+    number: "01",
+    icon: Code2,
+    title: "Technology",
+    description:
+      "Software, websites and digital systems built to solve real problems.",
+  },
+  {
+    number: "02",
+    icon: Briefcase,
+    title: "Business",
+    description:
+      "Building and growing sustainable businesses through strategy and execution.",
+  },
+  {
+    number: "03",
+    icon: BookOpen,
+    title: "Faith",
+    description: "Grounded in purpose, integrity and service.",
+  },
+];
 
 const NUMBERS = [
   { value: "3+ years", label: "Experience building software" },
@@ -70,6 +94,39 @@ export function AboutApproach() {
                 ))}
               </dl>
             </div>
+          </div>
+        </div>
+
+        <div className="mt-16 pt-12 border-t border-black/15">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-gold-dark">
+            {SITE.brandName}
+          </p>
+          <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-black">
+            Technology, business and faith
+          </h2>
+          <div className="mt-8 divide-y divide-black/15 border-t-2 border-b-2 border-black">
+            {LIFE.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.number}
+                  className="py-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6"
+                >
+                  <div className="flex items-center gap-2.5 sm:w-20 shrink-0">
+                    <span className="font-mono text-sm font-bold text-gold-dark">
+                      {item.number}
+                    </span>
+                    <Icon className="h-4 w-4 text-black/70" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold text-black">{item.title}</h3>
+                    <p className="mt-1.5 text-sm sm:text-base text-neutral-700 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

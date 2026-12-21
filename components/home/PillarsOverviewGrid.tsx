@@ -16,7 +16,7 @@ const PILLAR_BACKGROUNDS: Record<number, string> = {
 
 export function PillarsOverviewGrid() {
   return (
-    <section id="pillars" className="bg-white text-black py-20">
+    <section id="pillars" className="bg-white text-black py-20 border-t border-black/10">
       <div className="max-w-6xl mx-auto px-5">
         <SectionHeader
           tone="light"
