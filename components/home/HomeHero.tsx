@@ -10,7 +10,7 @@ export function HomeHero() {
       <div className="max-w-6xl mx-auto px-5 py-20 sm:py-28 lg:min-h-[78vh] flex items-center">
         <div className="w-full flex flex-col lg:flex-row-reverse items-center justify-between gap-12 lg:gap-16">
           <div className="shrink-0">
-            <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-gold shadow-xl">
+            <div className="relative w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80 rounded-full overflow-hidden border-4 border-gold ring-1 ring-gold/30 ring-offset-8 ring-offset-black shadow-2xl">
               <Image
                 src="/profile.jpg"
                 alt={`${SITE.brandName}, ${SITE.fullName}`}
@@ -34,7 +34,12 @@ export function HomeHero() {
               {SITE.fullName}
             </p>
 
-            <p className="mt-6 text-2xl sm:text-3xl font-semibold leading-snug tracking-tight text-white">
+            <div
+              className="mt-6 mb-6 h-1 w-14 bg-gold mx-auto lg:mx-0"
+              aria-hidden="true"
+            />
+
+            <p className="text-2xl sm:text-3xl font-semibold leading-snug tracking-tight text-white">
               {SITE.copy.homeHeroHeadline}
             </p>
             <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-xl mx-auto lg:mx-0">

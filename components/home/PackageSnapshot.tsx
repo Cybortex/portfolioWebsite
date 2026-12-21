@@ -39,7 +39,7 @@ export function PackageSnapshot() {
               >
                 {SITE.copy.primaryCta}
               </ButtonLink>
-              <ButtonLink href="/blueprint" variant="outline-light" size="md">
+              <ButtonLink href="/blueprint" variant="outline-gold" size="md">
                 {SITE.copy.secondaryCta}
               </ButtonLink>
             </div>
@@ -87,7 +87,7 @@ export function PackageSnapshot() {
             </div>
 
             {/* Warm Beige Payment Split Bar */}
-            <div className="mt-6 bg-beige text-black p-6 rounded-md">
+            <div className="mt-6 bg-beige text-black p-6 rounded-md border-t-4 border-gold">
               <p className="text-xs font-bold uppercase tracking-widest text-gold-dark mb-4">
                 Programme Fee Payment Split
               </p>

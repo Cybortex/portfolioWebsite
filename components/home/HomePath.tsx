@@ -45,7 +45,7 @@ export function HomePath() {
           </p>
         </div>
 
-        <ol className="mt-12 divide-y divide-black/15 border-t-2 border-b-2 border-black">
+        <ol className="mt-12 divide-y divide-black/15 border-t-2 border-gold border-b-2 border-b-black">
           {STEPS.map((step) => (
             <li
               key={step.number}

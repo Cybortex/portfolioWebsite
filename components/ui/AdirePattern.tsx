@@ -14,7 +14,7 @@ export function AdirePattern({ variant, idSuffix }: AdirePatternProps) {
   return (
     <svg
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.13]"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]"
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
@@ -128,7 +128,8 @@ export function AdirePattern({ variant, idSuffix }: AdirePatternProps) {
 }
 
 /**
- * Crisp horizontal Aso-Oke strip-weave accent band (gold, warm beige, deep earth).
+ * Crisp horizontal Aso-Oke strip-weave accent band aligned to the Folugboji
+ * gold, black, deep gold, and warm beige palette.
  */
 export function AsoOkeStripe({ className = "" }: { className?: string }) {
   return (
@@ -137,10 +138,11 @@ export function AsoOkeStripe({ className = "" }: { className?: string }) {
       className={`h-1.5 w-full flex ${className}`}
     >
       <span className="flex-1 bg-gold" />
+      <span className="w-6 bg-black" />
       <span className="w-8 bg-beige" />
-      <span className="w-4 bg-[#8B3A22]" />
+      <span className="w-4 bg-gold-dark" />
       <span className="flex-1 bg-gold" />
-      <span className="w-6 bg-[#1B4332]" />
+      <span className="w-5 bg-black" />
       <span className="w-8 bg-beige" />
       <span className="flex-1 bg-gold" />
     </div>

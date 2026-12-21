@@ -16,7 +16,7 @@ export function Navbar() {
   const isPillarActive = pathname.startsWith("/pillars");
 
   return (
-    <header className="sticky top-0 z-50 bg-black border-b border-white/10">
+    <header className="sticky top-0 z-50 bg-black border-b border-gold/25">
       <div className="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between gap-8">
         {/* Retained original bold Folugboji wordmark */}
         <Link

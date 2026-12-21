@@ -24,13 +24,14 @@ export default function OpenGraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        {/* Top Aso-Oke inspired bar */}
+        {/* Top Aso-Oke inspired bar aligned to gold, black & warm beige */}
         <div style={{ display: "flex", width: "100%", height: 14 }}>
           <div style={{ flex: 1, background: "#D4AF37" }} />
+          <div style={{ width: 64, background: "#000000" }} />
           <div style={{ width: 90, background: "#F5F5DC" }} />
-          <div style={{ width: 48, background: "#8B3A22" }} />
+          <div style={{ width: 42, background: "#B59224" }} />
           <div style={{ flex: 1, background: "#D4AF37" }} />
-          <div style={{ width: 70, background: "#1B4332" }} />
+          <div style={{ width: 54, background: "#000000" }} />
           <div style={{ width: 90, background: "#F5F5DC" }} />
           <div style={{ flex: 1, background: "#D4AF37" }} />
         </div>

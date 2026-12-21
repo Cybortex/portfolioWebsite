@@ -5,7 +5,7 @@ import { PILLARS } from "@/data/blueprint";
 
 export function Footer() {
   return (
-    <footer className="bg-black text-neutral-300 border-t border-white/15">
+    <footer className="bg-black text-neutral-300 border-t-2 border-gold/40">
       <div className="max-w-6xl mx-auto px-5 py-12">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div>

@@ -3,7 +3,7 @@ import { SITE } from "@/data/site";
 
 export function AnnouncementBar() {
   return (
-    <div className="bg-beige text-black py-3.5 px-4">
+    <div className="bg-beige text-black py-3.5 px-4 border-b border-gold/40">
       <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-2 text-center text-xs sm:text-sm font-bold">
         <span className="bg-gold text-black px-2 py-0.5 rounded text-[9px] sm:text-[10px] uppercase tracking-wider">
           Free

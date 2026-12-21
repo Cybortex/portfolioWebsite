@@ -5,13 +5,13 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ValueDisclaimer } from "@/components/ui/ValueDisclaimer";
 import { AdirePattern, AsoOkeStripe } from "@/components/ui/AdirePattern";
 
-/** Deep, grounded Nigerian textile-inspired tones per pillar */
+/** Subtle obsidian, charcoal & bronze-black variations aligned to gold and black */
 const PILLAR_BACKGROUNDS: Record<number, string> = {
-  1: "bg-[#111111]", // Deep charcoal black
-  2: "bg-[#12262E]", // Adire indigo-slate
-  3: "bg-[#261611]", // Deep terracotta-ebony
-  4: "bg-[#0F261F]", // Palm-forest green
-  5: "bg-[#1A1713]", // Warm bronze-black
+  1: "bg-black",
+  2: "bg-[#0E0D09]",
+  3: "bg-[#14110B]",
+  4: "bg-[#0B0B0A]",
+  5: "bg-[#17130C]",
 };
 
 export function PillarsOverviewGrid() {
@@ -35,7 +35,7 @@ export function PillarsOverviewGrid() {
               <Link
                 key={pillar.slug}
                 href={`/pillars/${pillar.slug}`}
-                className={`group relative min-h-[19rem] rounded-lg overflow-hidden shadow-lg flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 ${bgClass}`}
+                className={`group relative min-h-[19rem] rounded-lg overflow-hidden shadow-lg border border-gold/25 hover:border-gold flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${bgClass}`}
               >
                 <AsoOkeStripe className="relative z-20" />
                 <AdirePattern
@@ -46,7 +46,7 @@ export function PillarsOverviewGrid() {
                 {/* Oversized background numeral for visual weight without stock photos */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -right-2 bottom-2 font-extrabold text-[7.5rem] leading-none text-white/[0.06] select-none tabular-nums"
+                  className="pointer-events-none absolute -right-2 bottom-2 font-extrabold text-[7.5rem] leading-none text-gold/[0.08] select-none tabular-nums"
                 >
                   0{pillar.number}
                 </span>
@@ -97,7 +97,7 @@ export function PillarsOverviewGrid() {
           {/* 6th Tile: Full Blueprint Summary on Warm Beige */}
           <Link
             href="/blueprint"
-            className="group relative min-h-[19rem] rounded-lg overflow-hidden shadow-lg bg-beige text-black border-2 border-black flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
+            className="group relative min-h-[19rem] rounded-lg overflow-hidden shadow-lg bg-beige text-black border-2 border-gold flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1"
           >
             <AsoOkeStripe />
 
