@@ -1,9 +1,6 @@
 export interface LeadCapturePayload {
   goal: string;
   serviceInterest?: string;
-  preferredDay?: string;
-  preferredTime?: string;
-  callChannel?: string;
   email: string;
   phone: string;
   sourcePage: string;
@@ -16,45 +13,6 @@ export interface LeadCaptureResult {
 }
 
 const STORAGE_KEY = "folugboji_captured_leads";
-
-export const CALL_TIME_SLOTS = [
-  "10:00 AM WAT",
-  "12:00 PM WAT",
-  "2:00 PM WAT",
-  "4:00 PM WAT",
-  "6:00 PM WAT",
-] as const;
-
-export const CALL_CHANNELS = [
-  "WhatsApp Call",
-  "Phone Call",
-  "Google Meet",
-] as const;
-
-/**
- * Generates the next 5 upcoming weekdays (Mon–Sat) for scheduling a call.
- */
-export function getUpcomingCallDays(count = 5): string[] {
-  const days: string[] = [];
-  const cursor = new Date();
-  cursor.setDate(cursor.getDate() + 1);
-
-  while (days.length < count) {
-    // Skip Sundays (0)
-    if (cursor.getDay() !== 0) {
-      days.push(
-        cursor.toLocaleDateString("en-NG", {
-          weekday: "short",
-          day: "numeric",
-          month: "short",
-        })
-      );
-    }
-    cursor.setDate(cursor.getDate() + 1);
-  }
-
-  return days;
-}
 
 /**
  * Provider-ready lead capture handler.

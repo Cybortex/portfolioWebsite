@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Calendar, Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle } from "lucide-react";
 import { MAIN_NAV_LINKS, SITE } from "@/data/site";
 import { PILLARS } from "@/data/blueprint";
 
@@ -94,11 +94,10 @@ export function Footer() {
                   {SITE.copy.primaryCta}
                 </a>
                 <Link
-                  href="/contact?mode=call"
-                  className="inline-flex items-center gap-1.5 text-neutral-300 font-semibold underline underline-offset-4 hover:text-gold transition-colors"
+                  href="/contact"
+                  className="text-neutral-300 font-semibold underline underline-offset-4 hover:text-gold transition-colors"
                 >
-                  <Calendar className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                  <span>Schedule a call</span>
+                  Contact page
                 </Link>
               </li>
             </ul>

@@ -28,9 +28,10 @@ export default function ContactPage() {
             {SITE.copy.contactHeadline}
           </h1>
           <p className="mt-4 text-lg text-neutral-300 max-w-2xl leading-relaxed">
-            Message me directly on WhatsApp ({SITE.contact.whatsappLabel}) to
-            book your free business assessment call with zero friction, or use
-            the form below to schedule a slot or request an individual service.
+            Start directly on WhatsApp ({SITE.contact.whatsappLabel}) — I&apos;ll
+            reply personally and send a Zoom call link once we confirm the fit.
+            Prefer to send details first? Use the form below to generate a
+            pre-filled message.
           </p>
           <div className="mt-7">
             <ButtonLink

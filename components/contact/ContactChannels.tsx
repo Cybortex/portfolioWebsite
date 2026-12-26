@@ -25,8 +25,8 @@ export function ContactChannels() {
             {SITE.contact.whatsappLabel}
           </p>
           <p className="mt-1 text-xs text-neutral-700">
-            Send a simple WhatsApp message to book your free assessment call —
-            I&apos;ll reply directly.
+            Message me directly on WhatsApp — once we chat briefly, I&apos;ll
+            send a Zoom call link for your free assessment.
           </p>
           <a
             href={SITE.contact.bookAssessmentWhatsappHref}

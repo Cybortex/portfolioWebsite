@@ -1,50 +1,52 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, MessageCircle, X } from "lucide-react";
 import { PILLARS } from "@/data/blueprint";
 import { SITE } from "@/data/site";
 import { AsoOkeStripe } from "@/components/ui/AdirePattern";
-import {
-  CALL_CHANNELS,
-  CALL_TIME_SLOTS,
-  captureLead,
-  getUpcomingCallDays,
-} from "@/lib/leadCapture";
+import { captureLead } from "@/lib/leadCapture";
 
 const DELAY_MS = 15_000;
 const DISMISSED_KEY = "folugboji_lead_popup_seen";
 
 const GOAL_OPTIONS = [
   {
-    id: "schedule-call",
-    label: "Schedule a free call",
-    hint: "Pick a day and time to discuss your business or project",
-    nextHref: "/contact?mode=call",
-    nextLabel: "View call scheduling options",
-  },
-  {
     id: "assessment",
     label: "Book a free business assessment",
-    hint: "Find bottlenecks & get a ranked growth report",
+    hint: "Start on WhatsApp — I'll send a Zoom link once we chat",
+    whatsappIntro:
+      "I'd like to book my free business assessment. Happy to hop on a Zoom call when you send the link.",
     nextHref: "/contact",
-    nextLabel: "Go to full assessment form",
+    nextLabel: "View Contact Page",
   },
   {
     id: "individual-service",
     label: "Get a website or individual service built",
     hint: "Pick a standalone build from any of the 5 pillars",
+    whatsappIntro:
+      "I'd like to discuss an individual development service for my business or project.",
     nextHref: "/services",
-    nextLabel: "Browse all 23 individual services",
+    nextLabel: "Browse all 23 services",
   },
   {
     id: "blueprint",
     label: "Grow my business with The 6-Month Blueprint",
     hint: "All 5 pillars, measurable targets & 30-day guarantee",
+    whatsappIntro:
+      "I'm interested in The Nigerian Business Growth Blueprint and would like to talk through the details.",
     nextHref: "/blueprint",
     nextLabel: "See the full Blueprint",
+  },
+  {
+    id: "question",
+    label: "Ask a quick question",
+    hint: "Tell me what you need directly on WhatsApp",
+    whatsappIntro: "I visited your website and have a quick question.",
+    nextHref: "/about",
+    nextLabel: "More about Folugboji",
   },
 ] as const;
 
@@ -52,14 +54,10 @@ type GoalId = (typeof GOAL_OPTIONS)[number]["id"];
 
 export function LeadCaptureModal() {
   const pathname = usePathname();
-  const upcomingDays = useMemo(() => getUpcomingCallDays(5), []);
 
   const [isOpen, setIsOpen] = useState(false);
-  const [goal, setGoal] = useState<GoalId>("schedule-call");
+  const [goal, setGoal] = useState<GoalId>("assessment");
   const [serviceInterest, setServiceInterest] = useState("");
-  const [preferredDay, setPreferredDay] = useState(upcomingDays[0] ?? "");
-  const [preferredTime, setPreferredTime] = useState<string>(CALL_TIME_SLOTS[0]);
-  const [callChannel, setCallChannel] = useState<string>(CALL_CHANNELS[0]);
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -110,9 +108,6 @@ export function LeadCaptureModal() {
         goal === "individual-service" && serviceInterest
           ? serviceInterest
           : undefined,
-      preferredDay: goal === "schedule-call" ? preferredDay : undefined,
-      preferredTime: goal === "schedule-call" ? preferredTime : undefined,
-      callChannel: goal === "schedule-call" ? callChannel : undefined,
       email: email.trim(),
       phone: phone.trim(),
       sourcePage: pathname,
@@ -131,25 +126,20 @@ export function LeadCaptureModal() {
   const selectedGoalObj =
     GOAL_OPTIONS.find((g) => g.id === goal) ?? GOAL_OPTIONS[0];
 
-  const whatsappSummary = encodeURIComponent(
-    [
-      `Hello ${SITE.brandName},`,
-      `Goal: ${selectedGoalObj.label}`,
-      goal === "schedule-call"
-        ? `Preferred Call Slot: ${preferredDay} at ${preferredTime} (${callChannel})`
-        : null,
-      goal === "individual-service" && serviceInterest
-        ? `Service: ${serviceInterest}`
-        : null,
-      `Email: ${email}`,
-      `Phone/WhatsApp: ${phone}`,
-    ]
-      .filter(Boolean)
-      .join("\n")
-  );
+  const prefilledMessage = [
+    `Hello ${SITE.brandName},`,
+    selectedGoalObj.whatsappIntro,
+    goal === "individual-service" && serviceInterest
+      ? `Service: ${serviceInterest}`
+      : null,
+    email.trim() ? `Email: ${email.trim()}` : null,
+    phone.trim() ? `Phone/WhatsApp: ${phone.trim()}` : null,
+  ]
+    .filter(Boolean)
+    .join("\n");
 
-  const directWhatsAppHref = `https://wa.me/${SITE.contact.whatsappE164}?text=${encodeURIComponent(
-    `Hello ${SITE.brandName}, I visited your website and would like to talk about growing my business.`
+  const whatsappHref = `https://wa.me/${SITE.contact.whatsappE164}?text=${encodeURIComponent(
+    prefilledMessage
   )}`;
 
   return (
@@ -162,14 +152,14 @@ export function LeadCaptureModal() {
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="relative w-full max-w-lg rounded-md bg-beige text-black shadow-2xl overflow-hidden border border-black/20 max-h-[92vh] overflow-y-auto">
+      <div className="relative w-full max-w-lg rounded-md bg-beige text-black shadow-2xl overflow-hidden border border-gold/40 max-h-[92vh] overflow-y-auto">
         <AsoOkeStripe />
 
         {/* Header */}
         <div className="bg-black text-white px-6 py-5 flex items-start justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">
-              {SITE.brandName} · Quick Check-In
+              {SITE.brandName} · Start on WhatsApp
             </p>
             <h2
               id="lead-popup-title"
@@ -194,45 +184,30 @@ export function LeadCaptureModal() {
             <div className="space-y-5">
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-gold-dark">
-                  {goal === "schedule-call" ? "Call Slot Requested" : "Details Saved"}
+                  Message Ready
                 </p>
                 <h3 className="mt-1 text-2xl font-bold text-black">
-                  Thanks — we have your details.
+                  Thanks — let&apos;s continue on WhatsApp.
                 </h3>
                 <p className="mt-2 text-sm text-neutral-700 leading-relaxed">
-                  {goal === "schedule-call" ? (
-                    <>
-                      Your requested slot is{" "}
-                      <strong>
-                        {preferredDay} at {preferredTime}
-                      </strong>{" "}
-                      via <strong>{callChannel}</strong>. Tap below to confirm
-                      instantly on WhatsApp ({SITE.contact.whatsappLabel}).
-                    </>
-                  ) : (
-                    <>
-                      We noted your interest in{" "}
-                      <strong>{selectedGoalObj.label.toLowerCase()}</strong>.
-                      Tap below to message {SITE.brandName} directly on WhatsApp
-                      ({SITE.contact.whatsappLabel}).
-                    </>
-                  )}
+                  Your message for{" "}
+                  <strong>{selectedGoalObj.label.toLowerCase()}</strong> is
+                  pre-filled and ready. I&apos;ll reply on WhatsApp (
+                  {SITE.contact.whatsappLabel}) and send a Zoom call link when
+                  needed.
                 </p>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-3">
                 <a
-                  href={`https://wa.me/${SITE.contact.whatsappE164}?text=${whatsappSummary}`}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleClose}
                   className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-gold text-black text-sm font-bold hover:bg-gold-dark transition-colors"
                 >
-                  <span>
-                    {goal === "schedule-call"
-                      ? "Confirm Call on WhatsApp"
-                      : "Continue on WhatsApp"}
-                  </span>
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Open WhatsApp</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <Link
@@ -257,7 +232,7 @@ export function LeadCaptureModal() {
                       key={option.id}
                       className={`flex items-start gap-3 p-3 rounded-md border-2 transition-colors cursor-pointer ${
                         selected
-                          ? "bg-black text-white border-black"
+                          ? "bg-black text-white border-gold"
                           : "bg-white text-black border-black/15 hover:border-black/40"
                       }`}
                     >
@@ -285,69 +260,6 @@ export function LeadCaptureModal() {
                   );
                 })}
               </fieldset>
-
-              {goal === "schedule-call" && (
-                <div className="bg-white p-3.5 rounded-md border border-black/15 space-y-3">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label
-                        htmlFor="popup-day"
-                        className="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1"
-                      >
-                        Preferred day
-                      </label>
-                      <select
-                        id="popup-day"
-                        value={preferredDay}
-                        onChange={(e) => setPreferredDay(e.target.value)}
-                        className="w-full rounded bg-beige/60 border border-black/20 px-3 py-2 text-xs font-semibold text-black focus:border-gold-dark focus:outline-none"
-                      >
-                        {upcomingDays.map((day) => (
-                          <option key={day} value={day}>
-                            {day}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label
-                        htmlFor="popup-time"
-                        className="block text-[11px] font-bold uppercase tracking-wider text-neutral-700 mb-1"
-                      >
-                        Preferred time
-                      </label>
-                      <select
-                        id="popup-time"
-                        value={preferredTime}
-                        onChange={(e) => setPreferredTime(e.target.value)}
-                        className="w-full rounded bg-beige/60 border border-black/20 px-3 py-2 text-xs font-semibold text-black focus:border-gold-dark focus:outline-none"
-                      >
-                        {CALL_TIME_SLOTS.map((slot) => (
-                          <option key={slot} value={slot}>
-                            {slot}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {CALL_CHANNELS.map((channel) => (
-                      <button
-                        key={channel}
-                        type="button"
-                        onClick={() => setCallChannel(channel)}
-                        className={`px-2.5 py-1 rounded text-[11px] font-bold transition-colors cursor-pointer ${
-                          callChannel === channel
-                            ? "bg-black text-gold"
-                            : "bg-beige text-black hover:bg-gold/30"
-                        }`}
-                      >
-                        {channel}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
 
               {goal === "individual-service" && (
                 <div>
@@ -426,23 +338,19 @@ export function LeadCaptureModal() {
                   className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-gold text-black text-sm font-bold hover:bg-gold-dark transition-colors cursor-pointer disabled:opacity-60"
                 >
                   <span>
-                    {submitting
-                      ? "Saving..."
-                      : goal === "schedule-call"
-                      ? "Schedule Call"
-                      : "Submit"}
+                    {submitting ? "Preparing..." : "Continue to WhatsApp"}
                   </span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <a
-                  href={directWhatsAppHref}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleClose}
                   className="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-black underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-dark"
                 >
                   <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Direct WhatsApp ({SITE.contact.whatsappLabel})</span>
+                  <span>Skip &amp; open WhatsApp</span>
                 </a>
               </div>
             </form>
