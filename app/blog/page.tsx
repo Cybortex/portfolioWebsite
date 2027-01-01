@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, BookOpen } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { getAllArticles } from "@/data/articles";
 import { SITE } from "@/data/site";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { AsoOkeStripe } from "@/components/ui/AdirePattern";
+import { BlogSearch } from "@/components/blog/BlogSearch";
 
 export const metadata: Metadata = {
   title: `Business Growth & Technology Blog | ${SITE.brandName}`,
@@ -19,7 +19,14 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
-  const articles = getAllArticles();
+  const articles = getAllArticles().map((article) => ({
+    slug: article.slug,
+    title: article.title,
+    category: article.category,
+    readTime: article.readTime,
+    excerpt: article.excerpt,
+    publishedAt: article.publishedAt,
+  }));
 
   return (
     <div className="bg-cream text-black min-h-screen">
@@ -49,45 +56,7 @@ export default function BlogIndexPage() {
             description="Answering the exact questions you face when growing from ₦500k/month to millions."
           />
 
-          <div className="grid grid-cols-1 gap-8">
-            {articles.map((article) => (
-              <article
-                key={article.slug}
-                className="bg-white border border-black/15 rounded-md p-6 sm:p-8 hover:border-gold-dark transition-colors group flex flex-col justify-between shadow-sm"
-              >
-                <div>
-                  <div className="flex items-center gap-3 text-xs text-neutral-600 mb-3">
-                    <span className="text-gold-dark font-bold uppercase tracking-wider">
-                      {article.category}
-                    </span>
-                    <span>·</span>
-                    <span>{article.readTime}</span>
-                  </div>
-                  <h2 className="text-2xl sm:text-3xl font-bold text-black group-hover:text-gold-dark transition-colors leading-snug">
-                    <Link href={`/blog/${article.slug}`}>
-                      {article.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-3 text-neutral-700 text-sm sm:text-base leading-relaxed">
-                    {article.excerpt}
-                  </p>
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-black/10 flex items-center justify-between">
-                  <span className="text-xs text-neutral-500">
-                    Published {article.publishedAt}
-                  </span>
-                  <Link
-                    href={`/blog/${article.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-gold-dark group-hover:translate-x-1 transition-transform"
-                  >
-                    <span>Read post</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
+          <BlogSearch articles={articles} />
         </div>
       </section>
 
