@@ -24,25 +24,19 @@ export function HomeHero() {
 
           <div className="max-w-2xl text-center lg:text-left">
             <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-gold mb-4">
-              {SITE.role}
+              {SITE.brandName} · {SITE.role}
             </p>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight">
-              {SITE.brandName}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white">
+              {SITE.copy.homeHeroHeadline}
             </h1>
-            <p className="mt-3 text-base sm:text-lg text-neutral-400">
-              {SITE.fullName}
-            </p>
 
             <div
               className="mt-6 mb-6 h-1 w-14 bg-gold mx-auto lg:mx-0"
               aria-hidden="true"
             />
 
-            <p className="text-2xl sm:text-3xl font-semibold leading-snug tracking-tight text-white">
-              {SITE.copy.homeHeroHeadline}
-            </p>
-            <p className="mt-4 text-base sm:text-lg text-neutral-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
+            <p className="text-base sm:text-lg text-neutral-300 leading-relaxed max-w-xl mx-auto lg:mx-0">
               {SITE.copy.homeHeroSubheading}
             </p>
 
@@ -59,6 +53,21 @@ export function HomeHero() {
                 <span>{SITE.copy.secondaryCta}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
+            </div>
+
+            <div className="mt-10 pt-6 border-t border-white/15 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-neutral-300">
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+                <span>3+ years building software</span>
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+                <span>30-day money-back guarantee</span>
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
+                <span>Built for Nigerian businesses</span>
+              </span>
             </div>
           </div>
         </div>

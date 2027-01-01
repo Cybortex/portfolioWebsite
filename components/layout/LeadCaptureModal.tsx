@@ -9,8 +9,9 @@ import { SITE } from "@/data/site";
 import { AsoOkeStripe } from "@/components/ui/AdirePattern";
 import { captureLead } from "@/lib/leadCapture";
 
-const DELAY_MS = 15_000;
+const SCROLL_DEPTH_THRESHOLD = 0.6;
 const DISMISSED_KEY = "folugboji_lead_popup_seen";
+const SUPPRESSED_PATHS = ["/contact", "/pay"];
 
 const GOAL_OPTIONS = [
   {
@@ -65,16 +66,41 @@ export function LeadCaptureModal() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (SUPPRESSED_PATHS.some((prefix) => pathname.startsWith(prefix))) return;
     if (window.sessionStorage.getItem(DISMISSED_KEY) === "1") return;
 
-    const timer = window.setTimeout(() => {
-      if (window.sessionStorage.getItem(DISMISSED_KEY) !== "1") {
-        setIsOpen(true);
-      }
-    }, DELAY_MS);
+    const triggerOpen = () => {
+      if (window.sessionStorage.getItem(DISMISSED_KEY) === "1") return;
+      setIsOpen(true);
+    };
 
-    return () => window.clearTimeout(timer);
-  }, []);
+    const handleScroll = () => {
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight <= 0) return;
+      const progress = (window.scrollY + window.innerHeight) / docHeight;
+      if (progress >= SCROLL_DEPTH_THRESHOLD) {
+        triggerOpen();
+        window.removeEventListener("scroll", handleScroll);
+        document.removeEventListener("mouseleave", handleMouseLeave);
+      }
+    };
+
+    const handleMouseLeave = (e: MouseEvent) => {
+      if (e.clientY <= 0) {
+        triggerOpen();
+        window.removeEventListener("scroll", handleScroll);
+        document.removeEventListener("mouseleave", handleMouseLeave);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    document.addEventListener("mouseleave", handleMouseLeave);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("mouseleave", handleMouseLeave);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!isOpen) return;
