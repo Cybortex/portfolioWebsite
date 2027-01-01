@@ -128,6 +128,138 @@ export const ARTICLES: ArticleItem[] = [
       ],
       conclusion: "Getting online customers isn't about luck; it's about engineering a clear, repeatable path from attention to payment."
     }
+  },
+  {
+    slug: "how-to-get-customers-online-in-nigeria-for-free",
+    title: "How to Get Customers Online in Nigeria for Free (And When to Switch to Paid Ads)",
+    seoTitle: "How to Get Customers Online in Nigeria for Free | Folugboji",
+    metaDescription: "Looking to get customers online in Nigeria without spending money on ads? Discover proven organic strategies and learn when paid acquisition becomes necessary.",
+    publishedAt: "2027-01-01",
+    readTime: "6 min read",
+    category: "Customer Acquisition",
+    excerpt: "Can you really get paying customers online in Nigeria for free? Yes—if you master Google Business Profile, WhatsApp communities, and organic authority building.",
+    content: {
+      introduction: "When you are running a Nigerian business generating ₦500k+ monthly, cashflow matters. Every business owner wants to know: 'How can I get customers online for free before risking money on ads?' While organic methods take time rather than cash, they build a rock-solid foundation for long-term growth.",
+      sections: [
+        {
+          heading: "1. Dominate Google Business Profile (Local SEO)",
+          paragraphs: [
+            "When someone in Lagos, Abuja, or Port Harcourt searches for 'best fashion designer near me' or 'software developer in Nigeria', Google shows local business listings right at the top before organic search results.",
+            "Claiming and optimizing your Google Business Profile with real photos, your business hours, and customer reviews is 100% free and brings in high-intent local buyers."
+          ],
+          bulletPoints: [
+            "Add your exact address, WhatsApp contact number, and website link.",
+            "Encourage satisfied past customers to leave positive reviews.",
+            "Post weekly updates and photos of your products or completed projects."
+          ]
+        },
+        {
+          heading: "2. Leverage WhatsApp Status and Group Authority",
+          paragraphs: [
+            "WhatsApp is Nigeria's informal commercial capital. However, spamming random broadcast lists with flyers alienates your contacts.",
+            "Instead, share behind-the-scenes problem-solving, client wins, and educational insights on your status. Position yourself as an expert, not just a vendor."
+          ]
+        },
+        {
+          heading: "3. When Should You Switch from Free to Paid Ads?",
+          paragraphs: [
+            "Free organic methods have a ceiling. They trade your time for visibility. Once your business is consistently making over ₦500k/month, relying purely on free methods caps your growth.",
+            "That is when you introduce a predictable paid acquisition system—like our tested ₦10k to ₦60k ROAS funnel—to accelerate customer acquisition predictably."
+          ]
+        }
+      ],
+      conclusion: "Start with free organic methods to validate your offer and build local trust, but remember that true business scaling requires investing in automated systems and targeted ad funnels."
+    }
+  },
+  {
+    slug: "how-to-get-customers-online-in-nigeria-pdf",
+    title: "How to Get Customers Online in Nigeria: Free Website & Funnel Readiness PDF Guide",
+    seoTitle: "How to Get Customers Online in Nigeria PDF Guide | Folugboji",
+    metaDescription: "Downloadable framework and checklist for Nigerian business owners on how to get customers online, optimize mobile speed, and set up WhatsApp funnels.",
+    publishedAt: "2027-01-01",
+    readTime: "5 min read",
+    category: "Guides & Resources",
+    excerpt: "Looking for a practical PDF guide on getting online customers in Nigeria? Here is the exact step-by-step checklist to prepare your business for digital growth.",
+    content: {
+      introduction: "Many Nigerian entrepreneurs search for a downloadable PDF guide on online customer acquisition because they want a clear, no-fluff checklist they can print out and pin on their office wall. Below is the exact framework covered in our business readiness blueprint.",
+      sections: [
+        {
+          heading: "The 4-Part Online Customer Checklist",
+          paragraphs: [
+            "Before spending a single kobo on Facebook or Google ads, your digital infrastructure must be capable of holding water. If your website is slow or your WhatsApp link is broken, traffic is wasted money."
+          ],
+          bulletPoints: [
+            "1. Mobile Usability: Ensure your site loads in under 3 seconds on Nigerian mobile networks.",
+            "2. Instant Enquiring: Embed click-to-WhatsApp buttons so buyers can reach you in one tap.",
+            "3. Trust Signals: Display clear pricing, founder identity, and local contact details.",
+            "4. Payment Reliability: Integrate local gateways like Flutterwave to accept cards and USSD."
+          ]
+        }
+      ],
+      conclusion: "If you want a structured system rather than guesswork, explore our full Nigerian Business Growth Blueprint or book a free assessment call to review your current setup."
+    }
+  },
+  {
+    slug: "site-to-find-rich-client-on-facebook",
+    title: "Where to Find High-Value & High-Net-Worth Clients on Facebook (Without Wasting Money)",
+    seoTitle: "Where to Find High-Value Clients on Facebook in Nigeria | Folugboji",
+    metaDescription: "Tired of low-quality leads on Facebook? Learn how Nigerian businesses target and find high-net-worth paying clients using precise Meta ad strategies.",
+    publishedAt: "2027-01-01",
+    readTime: "6 min read",
+    category: "Customer Acquisition",
+    excerpt: "Searching for a secret website to find rich clients on Facebook? The secret isn't a website—it's precise Meta ad targeting, segmentation, and qualification.",
+    content: {
+      introduction: "Every week, business owners ask: 'Is there a specific site or group where I can find rich clients on Facebook in Nigeria?' The truth is, there is no magical secret URL. Facebook and Instagram are already massive oceans containing your ideal high-net-worth clients—the problem is usually how you cast your net.",
+      sections: [
+        {
+          heading: "1. Why Most Facebook Ads Attract Low-Quality Leads",
+          paragraphs: [
+            "If your ad says 'DM for price' or targets everyone in Nigeria aged 18-65 with ₦1,000 a day, you will attract people asking 'How much is last?' while having zero purchasing power.",
+            "High-value clients don't respond to cheap hype. They respond to clarity, professionalism, and solved problems."
+          ],
+          bulletPoints: [
+            "Target specific upscale locations (e.g., Lekki Phase 1, Ikoyi, Victoria Island, Maitama, Asokoro).",
+            "Target interests associated with purchasing power (business ownership, luxury goods, enterprise software, investments).",
+            "Qualify leads upfront on your landing page before letting them book your time."
+          ]
+        },
+        {
+          heading: "2. The WhatsApp Filtration System",
+          paragraphs: [
+            "When high-net-worth clients click your ad, route them to a professional landing page that establishes elite authority, then to a structured WhatsApp chat where your pre-filled message screens for serious buyers."
+          ]
+        }
+      ],
+      conclusion: "Finding high-value clients on Facebook isn't about finding a secret site—it's about engineering an ad campaign and landing page that repels window-shoppers and attracts serious decision-makers."
+    }
+  },
+  {
+    slug: "how-to-find-clients-online-nigeria",
+    title: "How to Find Clients Online in Nigeria: The Proven B2B & Service Provider Playbook",
+    seoTitle: "How to Find Clients Online in Nigeria | Folugboji",
+    metaDescription: "Discover how Nigerian service providers, consultants, and B2B businesses find paying clients online using websites, search intent, and direct funnels.",
+    publishedAt: "2027-01-01",
+    readTime: "6 min read",
+    category: "Customer Acquisition",
+    excerpt: "Struggling to find paying clients online for your Nigerian service business? Here is the exact playbook to transition from chasing clients to having them book you.",
+    content: {
+      introduction: "Finding clients online as a service provider, agency, or B2B business in Nigeria can feel exhausting if you rely only on cold DMs and random networking. To find clients consistently, you need a system that attracts people who are already actively searching for your solution.",
+      sections: [
+        {
+          heading: "1. Capture High-Intent Search Traffic",
+          paragraphs: [
+            "The easiest clients to close are the ones who already know they have a problem and are searching Google for an answer. By publishing helpful, search-optimized guides (just like this blog), you capture high-intent traffic.",
+            "When a business owner making over ₦500k/month reads your article and realizes you understand their exact pain points, trusting you with their money becomes a natural next step."
+          ],
+          bulletPoints: [
+            "Write about the specific problems your ideal clients search for.",
+            "Provide genuine value and actionable frameworks in every piece of content.",
+            "Always include a clear, low-friction next step (like a free business assessment)."
+          ]
+        }
+      ],
+      conclusion: "Finding clients online stops being a daily scramble when you build an authoritative digital presence and a predictable acquisition funnel."
+    }
   }
 ];
 
