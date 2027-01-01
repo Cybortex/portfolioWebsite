@@ -66,6 +66,7 @@ export default function RootLayout({
       jobTitle: SITE.role,
     },
     areaServed: "NG",
+    sameAs: [`https://www.google.com/search?q=${SITE.brandName}`],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: BLUEPRINT.name,
@@ -81,10 +82,60 @@ export default function RootLayout({
     },
   };
 
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.brandName,
+    alternateName: SITE.companyName,
+    url: SITE.seo.siteUrl,
+    inLanguage: "en-NG",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE.seo.siteUrl}/blog?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "How do I get more customers for my business in Nigeria?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Combine a fast website built for mobile, a WhatsApp-first enquiry funnel, and targeted local ads. Folugboji's six-month Blueprint builds these into one measurable system, tested with real campaigns like a ₦10,000 ad spend returning ₦60,000 in sales.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How much does a business website cost in Nigeria?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "A professional growth website in Nigeria typically ranges from ₦150,000 to ₦800,000 depending on features. Folugboji includes a free business website inside the six-month Nigerian Business Growth Blueprint programme.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How can I scale my business with technology?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Automate operations, route customer enquiries into one system, and measure revenue against a monthly baseline. Start with a free business assessment to identify the single biggest bottleneck costing you money.",
+        },
+      },
+    ],
+  };
+
   return (
     <html lang="en">
       <body className="min-h-screen flex flex-col bg-black text-white">
         <JsonLd data={organizationJsonLd} />
+        <JsonLd data={websiteJsonLd} />
+        <JsonLd data={faqJsonLd} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-gold focus:text-black focus:font-bold"
