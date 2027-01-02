@@ -17,16 +17,10 @@ export interface ResourceItem {
 
 /**
  * Digital resources, templates, guides, and products sold directly on folugboji.com
- * via Flutterwave v4.
+ * via Flutterwave v4 checkout.
  *
  * Contract-based offers (The Nigerian Business Growth Blueprint and individual
- * development services) are NOT sold here — they are invoiced only after signing
- * a written client agreement.
- *
- * To make a resource live for online checkout:
- *   1. Confirm the final NGN `price` and `priceFormatted`.
- *   2. Change `status` from "coming-soon" to "available".
- *   3. Configure FLW_CLIENT_ID, FLW_CLIENT_SECRET, and FLW_WEBHOOK_SECRET_HASH.
+ * development services) are invoiced only after signing a written client agreement.
  */
 export const RESOURCES: ResourceItem[] = [
   {
@@ -42,9 +36,9 @@ export const RESOURCES: ResourceItem[] = [
       "Enquiry, booking and WhatsApp click-to-chat flow verification",
       "Essential pages, metadata and trust elements to prepare first",
     ],
-    price: 0,
-    priceFormatted: "Price TBA",
-    status: "coming-soon",
+    price: 10_000,
+    priceFormatted: "₦10,000",
+    status: "available",
   },
   {
     id: "resource:whatsapp-sales-follow-up-templates",
@@ -59,9 +53,9 @@ export const RESOURCES: ResourceItem[] = [
       "Structured follow-up messages for unanswered quotes",
       "Post-purchase check-in and referral request scripts",
     ],
-    price: 0,
-    priceFormatted: "Price TBA",
-    status: "coming-soon",
+    price: 15_000,
+    priceFormatted: "₦15,000",
+    status: "available",
   },
   {
     id: "resource:customer-tracker-sheet",
@@ -76,9 +70,9 @@ export const RESOURCES: ResourceItem[] = [
       "Channel and repeat-purchase breakdown view",
       "Five-number weekly snapshot sheet",
     ],
-    price: 0,
-    priceFormatted: "Price TBA",
-    status: "coming-soon",
+    price: 20_000,
+    priceFormatted: "₦20,000",
+    status: "available",
   },
   {
     id: "resource:short-form-video-planner",
@@ -93,9 +87,9 @@ export const RESOURCES: ResourceItem[] = [
       "Script outline template built for concise 20s+ videos",
       "Simple publishing tracker to stay consistent week after week",
     ],
-    price: 0,
-    priceFormatted: "Price TBA",
-    status: "coming-soon",
+    price: 15_000,
+    priceFormatted: "₦15,000",
+    status: "available",
   },
 ];
 
