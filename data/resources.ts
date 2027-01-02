@@ -24,6 +24,23 @@ export interface ResourceItem {
  */
 export const RESOURCES: ResourceItem[] = [
   {
+    id: "resource:quick-start-tip-sheet",
+    slug: "quick-start-tip-sheet",
+    title: "Business Growth Quick-Start Tip Sheet",
+    category: "Guides",
+    format: "PDF Guide",
+    summary:
+      "A concise one-page action sheet with the top 5 fixes Nigerian businesses can make this week to get more enquiries from their website and WhatsApp.",
+    whatsInside: [
+      "5 quick-win fixes for your website and WhatsApp funnel",
+      "A simple daily enquiry follow-up checklist",
+      "One-page action plan you can use immediately",
+    ],
+    price: 100,
+    priceFormatted: "₦100",
+    status: "available",
+  },
+  {
     id: "resource:website-readiness-checklist",
     slug: "website-readiness-checklist",
     title: "Nigerian Business Website Readiness Checklist",
